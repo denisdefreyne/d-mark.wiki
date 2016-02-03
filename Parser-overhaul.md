@@ -31,8 +31,24 @@ The following example illustrates a similar problem:
       Here is some code:
       listing.
         def greet
-          puts "Hi!"
+          puts 'Hi!'
         end
       Isn’t that code beautiful?
 
+This is parsed to the following:
+
+    element(para,
+      text("Here is some code:"),
+      element(listing,
+        text("def greet\n  puts 'Hi!'\nend")),
+      text("Isn’t that code beautiful?"))
+
 This is a paragraph, containing the text “Here is some code:”, a `listing` element, and more text. The “Isn’t…” is part of the `para` element, rather than the `listing` element, because its indentation is not enough to put it inside the `listing` element.
+
+This has some ambiguity, however: any of the lines `def`, `puts` and `end` could be considered to be outside of the `listing` element, because they are insufficiently indented, but have extra spaces at the beginning. In other words, it could be parsed to the following:
+
+    element(para,
+      text("Here is some code:"),
+      element(listing,
+        text("def greet\n  puts 'Hi!'")),
+      text("  end\nIsn’t that code beautiful?"))
