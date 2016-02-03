@@ -20,8 +20,15 @@ One aspect of D★Mark that makes parsing a little tricky is that elements can h
     para. Here is some code.
     listing.
       def greet
-        puts "Hi!"
+        puts 'Hi!'
       end
+
+This is parsed as follows:
+
+    element(para,
+      text("Here is some code."))
+    element(listing,
+      text("def greet\n  puts 'Hi!'\nend"))
 
 The fourth line (with the `puts`) is not indented more than the others; it’s part of the same element, but its contents start with two extra spaces.
 
