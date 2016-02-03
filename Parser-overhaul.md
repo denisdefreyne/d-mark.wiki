@@ -59,3 +59,18 @@ This has some ambiguity, however: any of the lines `def`, `puts` and `end` could
       element(listing,
         text("def greet\n  puts 'Hi!'")),
       text("  end\nIsn’t that code beautiful?"))
+
+I’ve decided to resolve this ambiguity by include lines in the open element greedily, and only assigning lines to lesser-indented elements when the indentation is not enough to include them.
+
+### Technique
+
+**Brainstorming only for now!**
+
+* Have at least one line on the stack at all times. When moving to a more indented line, push onto a stack. Have a stack listener that generates the tree automatically.
+
+* Require two spaces for indentation. No exceptions.
+
+* Require a line to be indented two spaces more than the previous line, exactly the same, or less. The following example would be a single `p` element with the content "  p. foo":
+
+        p.
+            p. foo
